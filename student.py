@@ -1,8 +1,49 @@
 class Student:
-    def __init__(self,name, id, grade):
-        self.name=name
-        self.id=id
-        self.grade=grade
+
+    def __init__(self, name, student_id):
+        self.name = name
+        self.student_id = student_id
+        self.__grades = []
+
+    def get_grades(self):
+        return list(self.__grades)
+
+    def add_grades(self, grade):
+        if isinstance(grade, (int, float)) and 0 <= grade <= 100:
+            self.__grades.append(grade)
+        else:
+            raise ValueError("Grade must be a number between 0 and 100")
+
+    def calculate_average(self):
+        if len(self.__grades) == 0:
+            return 0
+        return sum(self.__grades) / len(self.__grades)
+
+    def calculate_grade(self):
+        if len(self.__grades) == 0:
+            return "N/A"
+        average = self.calculate_average()
+        if average >= 90:
+            return "A"
+        elif average >= 80:
+            return "B"
+        elif average >= 70:
+            return "C"
+        elif average >= 60:
+            return "D"
+        else:
+            return "F"
+
     def display_info(self):
-        print(f"Student Name: {self.name} Student's id: {self.id} Student's grade: {self.grade}")
-student1= Student("Mariam",250000, 85)
+        print(f"Student name: {self.name}, student ID: {self.student_id}, "
+              f"Grades: {self.get_grades()}, "
+              f"Average Grade: {self.calculate_average():.2f}, "
+              f"Final Grade: {self.calculate_grade()}")
+
+
+if __name__ == "__main__":
+    s = Student("Mariam", 250000)
+    s.add_grades(85)
+    s.add_grades(90)
+    s.add_grades(78)
+    s.display_info()
