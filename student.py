@@ -35,15 +35,35 @@ class Student:
             return "F"
 
     def display_info(self):
-        print(f"Student name: {self.name}, student ID: {self.student_id}, "
+        print(f"Student Name: {self.name}, Student ID: {self.student_id}, "
               f"Grades: {self.get_grades()}, "
               f"Average Grade: {self.calculate_average():.2f}, "
               f"Final Grade: {self.calculate_grade()}")
 
 
+class UndergraduateStudent(Student):
+
+    def __init__(self, name, student_id, major):
+        super().__init__(name, student_id)
+        self.major = major
+
+    def display_info(self):
+        super().display_info()
+        print(f"Major: {self.major}")
+
+
+class GraduateStudent(Student):
+
+    def __init__(self, name, student_id, program_title):
+        super().__init__(name, student_id)
+        self.program_title = program_title
+
+    def display_info(self):
+        super().display_info()
+        print(f"Program Title: {self.program_title}")
+
+
 if __name__ == "__main__":
-    s = Student("Mariam", 250000)
-    s.add_grades(85)
-    s.add_grades(90)
-    s.add_grades(78)
-    s.display_info()
+    student1 = UndergraduateStudent("Malak", 25000, "Eng")
+    student1.add_grades(88)
+    student1.display_info()
