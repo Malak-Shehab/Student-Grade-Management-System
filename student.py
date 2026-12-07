@@ -64,6 +64,18 @@ class GraduateStudent(Student):
 
 
 if __name__ == "__main__":
-    student1 = UndergraduateStudent("Malak", 25000, "Eng")
-    student1.add_grades(88)
-    student1.display_info()
+    undergraduate_student = UndergraduateStudent("Malak", 230, "Electrical and Electronic Engineering")
+    graduate_student = GraduateStudent("Lily", 200, "Business Administration")
+
+
+    undergraduate_student.add_grades(90)
+    undergraduate_student.add_grades(80)
+    undergraduate_student.add_grades(75)
+
+    graduate_student.add_grades(52)
+    graduate_student.add_grades(60)
+    graduate_student.add_grades(100)
+
+    undergraduate_student.display_info()
+    print()
+    graduate_student.display_info()
