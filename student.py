@@ -70,7 +70,43 @@ def Grades_sort(students):
                 students[j], students[j + 1] = students[j + 1], students[j]
     return students
 
+def save_students(students, filename="students.txt"):
+    with open(filename, "w", encoding="utf-8") as f:
+        for s in students:
+            if isinstance(s, GraduateStudent):
+                student_type = "Graduate"
+                study = s.program_title
+            else:
+                student_type = "Undergraduate"
+                study = s.major
+            grades = ";".join(str(g) for g in s.get_grades())
+            f.write(f"{student_type},{s.name},{s.student_id},{study},{grades}\n")
 
+
+def read_students(filename="students.txt"):
+    students = []
+    try:
+        with open(filename, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                data = line.split(",")
+                if data[0] == "Graduate":
+                    s = GraduateStudent(data[1], int(data[2]), data[3])
+                else:
+                    s = UndergraduateStudent(data[1], int(data[2]), data[3])
+
+                for g in data[4].split(";"):
+                    if g:
+                        grade = float(g)
+                        if grade.is_integer():
+                            grade = int(grade)
+                        s.add_grades(grade)
+                students.append(s)
+    except FileNotFoundError:
+        print(f"File '{filename}' was not found.")
+    return students
 if __name__ == "__main__":
     s1 = UndergraduateStudent("Ali", 100500, "Mechanical")
     s2 = GraduateStudent("Lia", 100501, "Physiotherapy")
@@ -87,11 +123,17 @@ if __name__ == "__main__":
     s3.add_grades(60)
     s3.add_grades(65)
     s3.add_grades(70)
-   
-    students = [s1, s2, s3]
-    sorted_students = Grades_sort(students)
 
-    print("Students sorted by average grade (lowest to highest):\n")
-    for s in sorted_students:
+    sorted_students = Grades_sort([s1, s2, s3])
+    save_students(sorted_students)
+    print("Students saved to students.txt\n")
+
+    loaded = read_students()
+    print("Students read back from the file:\n")
+    for s in loaded:
         s.display_info()
         print()
+
+    print("Trying a file that does not exist:")
+    missing = read_students("missing.txt")
+    print(f"Students found: {len(missing)}")
