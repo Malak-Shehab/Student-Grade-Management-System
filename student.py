@@ -62,20 +62,36 @@ class GraduateStudent(Student):
         super().display_info()
         print(f"Program Title: {self.program_title}")
 
+def Grades_sort(students):
+    n = len(students)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if students[j].calculate_average() > students[j + 1].calculate_average():
+                students[j], students[j + 1] = students[j + 1], students[j]
+    return students
+
 
 if __name__ == "__main__":
-    undergraduate_student = UndergraduateStudent("Malak", 230, "Electrical and Electronic Engineering")
-    graduate_student = GraduateStudent("Lily", 200, "Business Administration")
+    s1 = UndergraduateStudent("Ali", 100500, "Mechanical")
+    s2 = GraduateStudent("Lia", 100501, "Physiotherapy")
+    s3 = UndergraduateStudent("Alia", 101000, "CS")
 
+    s1.add_grades(70)
+    s1.add_grades(75)
+    s1.add_grades(80)
 
-    undergraduate_student.add_grades(90)
-    undergraduate_student.add_grades(80)
-    undergraduate_student.add_grades(75)
+    s2.add_grades(90)
+    s2.add_grades(95)
+    s2.add_grades(85)
 
-    graduate_student.add_grades(52)
-    graduate_student.add_grades(60)
-    graduate_student.add_grades(100)
+    s3.add_grades(60)
+    s3.add_grades(65)
+    s3.add_grades(70)
+   
+    students = [s1, s2, s3]
+    sorted_students = Grades_sort(students)
 
-    undergraduate_student.display_info()
-    print()
-    graduate_student.display_info()
+    print("Students sorted by average grade (lowest to highest):\n")
+    for s in sorted_students:
+        s.display_info()
+        print()
