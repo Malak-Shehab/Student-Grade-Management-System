@@ -1,4 +1,4 @@
-# ===== Milestones 1 and 3: Student base class =====
+# ===== Milestones 1 and 3: Student class =====
 class Student:
 
     def __init__(self, name, student_id):
@@ -100,9 +100,9 @@ def read_students(filename="students.txt"):
                 try:
                     data = line.split(",")
                     if data[0] == "Graduate":
-                        s = GraduateStudent(data[1], data[2], data[3])
+                        s = GraduateStudent(data[1], int(data[2]), data[3])
                     else:
-                        s = UndergraduateStudent(data[1], data[2], data[3])
+                        s = UndergraduateStudent(data[1], int(data[2]), data[3])
 
                     for g in data[4].split(";"):
                         if g:
@@ -117,36 +117,103 @@ def read_students(filename="students.txt"):
         print(f"File '{filename}' was not found.")
     return students
 
+# ===== Milestone 9: Teacher menu =====
+def find_student(students, student_id):
+    for s in students:
+        if s.student_id == student_id:
+            return s
+    return None
 
-# ===== Milestone 5 to 7 demo =====
-if __name__ == "__main__":
-    s1 = UndergraduateStudent("Ali", "100500", "Mechanical")
-    s2 = GraduateStudent("Lia", "100501", "Physiotherapy")
-    s3 = UndergraduateStudent("Alia", "101000", "CS")
 
-    s1.add_grades(70)
-    s1.add_grades(75)
-    s1.add_grades(80)
+def add_student(students):
+    name = input("Name: ").strip()
+    student_id = input("ID: ").strip()
+    if name == "" or student_id == "" or "," in name or "," in student_id:
+        print("Name and ID cannot be empty or contain commas.")
+        return
+    if find_student(students, student_id) is not None:
+        print("A student with this ID already exists.")
+        return
+    kind = input("Type 1 for Undergraduate or 2 for Graduate: ").strip()
+    if kind == "1":
+        major = input("Major: ").strip().replace(",", " ")
+        students.append(UndergraduateStudent(name, student_id, major))
+        print("Student added.")
+    elif kind == "2":
+        program = input("Program title: ").strip().replace(",", " ")
+        students.append(GraduateStudent(name, student_id, program))
+        print("Student added.")
+    else:
+        print("Invalid type.")
 
-    s2.add_grades(90)
-    s2.add_grades(95)
-    s2.add_grades(85)
 
-    s3.add_grades(60)
-    s3.add_grades(65)
-    s3.add_grades(70)
+def enter_grades(students):
+    student = find_student(students, input("Student ID: ").strip())
+    if student is None:
+        print("Student not found.")
+        return
+    print("Type a grade from 0 to 100. Press Enter on an empty line to finish.")
+    while True:
+        text = input("Grade: ").strip()
+        if text == "":
+            break
+        try:
+            grade = float(text)
+            if grade.is_integer():
+                grade = int(grade)
+            student.add_grades(grade)
+            print("Grade added.")
+        except ValueError:
+            print("Invalid grade. Enter a number between 0 and 100.")
 
-    sorted_students = Grades_sort([s1, s2, s3])
 
-    save_students(sorted_students)
-    print("Students saved to students.txt\n")
-
-    loaded = read_students()
-    print("Students read back from the file:\n")
-    for s in loaded:
+def show_students(students):
+    if len(students) == 0:
+        print("No students yet.")
+        return
+    for s in students:
         s.display_info()
         print()
 
-    print("Trying a file that does not exist:")
-    missing = read_students("missing.txt")
-    print(f"Students found: {len(missing)}")
+
+def menu():
+    students = []
+    while True:
+        print("\n===== Student Grade Management =====")
+        print("1. Add a student")
+        print("2. Enter grades")
+        print("3. Show all students")
+        print("4. Sort students by average grade")
+        print("5. Save records")
+        print("6. Retrieve records")
+        print("0. Exit")
+        choice = input("Choose an option: ").strip()
+
+        if choice == "1":
+            add_student(students)
+        elif choice == "2":
+            enter_grades(students)
+        elif choice == "3":
+            show_students(students)
+        elif choice == "4":
+            Grades_sort(students)
+            show_students(students)
+        elif choice == "5":
+            save_students(students)
+            print("Records saved to students.txt.")
+        elif choice == "6":
+            loaded = read_students()
+            added = 0
+            for s in loaded:
+                if find_student(students, s.student_id) is None:
+                    students.append(s)
+                    added += 1
+            print(f"Read {len(loaded)} record(s) from the file, {added} new student(s) added.")
+        elif choice == "0":
+            print("Goodbye!")
+            break
+        else:
+            print("Please choose a number from the menu.")
+
+if __name__ == "__main__":
+    menu()
