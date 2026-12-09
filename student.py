@@ -1,3 +1,4 @@
+# ===== Milestones 1 and 3: Student base class =====
 class Student:
 
     def __init__(self, name, student_id):
@@ -41,6 +42,7 @@ class Student:
               f"Final Grade: {self.calculate_grade()}")
 
 
+# ===== Milestone 4: Undergraduate and Graduate subclasses =====
 class UndergraduateStudent(Student):
 
     def __init__(self, name, student_id, major):
@@ -62,6 +64,8 @@ class GraduateStudent(Student):
         super().display_info()
         print(f"Program Title: {self.program_title}")
 
+
+# ===== Milestone 6: Sorting =====
 def Grades_sort(students):
     n = len(students)
     for i in range(n - 1):
@@ -70,6 +74,8 @@ def Grades_sort(students):
                 students[j], students[j + 1] = students[j + 1], students[j]
     return students
 
+
+# ===== Milestone 7: Saving and reading files =====
 def save_students(students, filename="students.txt"):
     with open(filename, "w", encoding="utf-8") as f:
         for s in students:
@@ -87,30 +93,36 @@ def read_students(filename="students.txt"):
     students = []
     try:
         with open(filename, "r", encoding="utf-8") as f:
-            for line in f:
+            for line_number, line in enumerate(f, start=1):
                 line = line.strip()
                 if not line:
                     continue
-                data = line.split(",")
-                if data[0] == "Graduate":
-                    s = GraduateStudent(data[1], int(data[2]), data[3])
-                else:
-                    s = UndergraduateStudent(data[1], int(data[2]), data[3])
+                try:
+                    data = line.split(",")
+                    if data[0] == "Graduate":
+                        s = GraduateStudent(data[1], data[2], data[3])
+                    else:
+                        s = UndergraduateStudent(data[1], data[2], data[3])
 
-                for g in data[4].split(";"):
-                    if g:
-                        grade = float(g)
-                        if grade.is_integer():
-                            grade = int(grade)
-                        s.add_grades(grade)
-                students.append(s)
+                    for g in data[4].split(";"):
+                        if g:
+                            grade = float(g)
+                            if grade.is_integer():
+                                grade = int(grade)
+                            s.add_grades(grade)
+                    students.append(s)
+                except (IndexError, ValueError):
+                    print(f"Skipping bad line {line_number}: {line}")
     except FileNotFoundError:
         print(f"File '{filename}' was not found.")
     return students
+
+
+# ===== Milestone 5 to 7 demo =====
 if __name__ == "__main__":
-    s1 = UndergraduateStudent("Ali", 100500, "Mechanical")
-    s2 = GraduateStudent("Lia", 100501, "Physiotherapy")
-    s3 = UndergraduateStudent("Alia", 101000, "CS")
+    s1 = UndergraduateStudent("Ali", "100500", "Mechanical")
+    s2 = GraduateStudent("Lia", "100501", "Physiotherapy")
+    s3 = UndergraduateStudent("Alia", "101000", "CS")
 
     s1.add_grades(70)
     s1.add_grades(75)
@@ -125,6 +137,7 @@ if __name__ == "__main__":
     s3.add_grades(70)
 
     sorted_students = Grades_sort([s1, s2, s3])
+
     save_students(sorted_students)
     print("Students saved to students.txt\n")
 
