@@ -100,9 +100,9 @@ def read_students(filename="students.txt"):
                 try:
                     data = line.split(",")
                     if data[0] == "Graduate":
-                        s = GraduateStudent(data[1], int(data[2]), data[3])
+                        s = GraduateStudent(data[1], data[2], data[3])
                     else:
-                        s = UndergraduateStudent(data[1], int(data[2]), data[3])
+                        s = UndergraduateStudent(data[1], data[2], data[3])
 
                     for g in data[4].split(";"):
                         if g:
